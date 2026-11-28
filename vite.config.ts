@@ -22,7 +22,7 @@ export default defineConfig({
         short_name: '21 Feet Under',
         lang: 'es',
         description: 'Roguelike de cartas basado en Blackjack, en pixel art.',
-        start_url: `${BASE}index.html`,
+        start_url: BASE,
         scope: BASE,
         // Sin `orientation`: forzar landscape impide abrir el WebAPK en algunos launchers de Android.
         // El aviso de girar el teléfono queda solo en CSS (@media (orientation: portrait)).
@@ -32,7 +32,8 @@ export default defineConfig({
         categories: ['games'],
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {

@@ -14,13 +14,12 @@ export function Stage({ children }: { children: ReactNode }) {
 
   return (
     <div className="fixed inset-0 flex items-center justify-center overflow-hidden bg-void">
-      <div style={{ width: STAGE_W * scale, height: STAGE_H * scale }}>
+      <div className="stage-content" style={{ width: STAGE_W * scale, height: STAGE_H * scale }}>
         <div style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${scale})`, transformOrigin: 'top left' }}>{children}</div>
       </div>
-      <div className="rotate-overlay fixed inset-0 z-[100] flex-col items-center justify-center gap-6 bg-void p-8 text-center">
-        <div className="rotate-icon h-16 w-10 border-4 border-paper" />
-        <p className="font-pixel text-[12px] leading-relaxed text-paper">GIRA EL DISPOSITIVO</p>
-        <p className="font-term text-[22px] text-paper-shade">21 FEET UNDER SE JUEGA EN HORIZONTAL</p>
+      <div className="rotate-overlay" role="alert">
+        <div className="rotate-phone" aria-hidden="true" />
+        <p className="rotate-overlay__text">GIRÁ EL DISPOSITIVO A HORIZONTAL PARA JUGAR</p>
       </div>
     </div>
   );

@@ -290,16 +290,62 @@ button:not(:disabled):hover > .sign-board--danger {
 }
 
 /* ---------- Orientación ---------- */
+/* El cartel se estiliza solo con CSS propio (sin utilidades) para que nunca quede un fondo vacío. */
 .rotate-overlay {
   display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 32px;
+  background: #121417;
+  color: #e8e0d5;
+  text-align: center;
 }
-@media (orientation: portrait) and (max-width: 900px) {
+.rotate-overlay__text {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  line-height: 1.8;
+}
+/* Vertical en pantallas táctiles (cualquier ancho) o en ventanas angostas. */
+@media (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (max-width: 900px) {
   .rotate-overlay {
     display: flex;
   }
+  .stage-content {
+    visibility: hidden;
+  }
 }
-.rotate-icon {
+.rotate-phone {
+  position: relative;
+  width: 44px;
+  height: 76px;
+  border: 4px solid #e8e0d5;
+  border-radius: 6px;
+  box-shadow: 0 0 0 4px #121417, 0 0 18px rgba(196, 139, 63, 0.35);
   animation: rotate-hint 2s steps(4) infinite;
+}
+/* Pantalla y botón del teléfono */
+.rotate-phone::before {
+  content: '';
+  position: absolute;
+  inset: 6px 4px 14px;
+  background: #2d5a5e;
+}
+.rotate-phone::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 8px;
+  height: 6px;
+  margin-left: -4px;
+  background: #e8e0d5;
 }
 @keyframes rotate-hint {
   0%,
