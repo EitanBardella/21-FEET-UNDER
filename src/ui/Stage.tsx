@@ -1,19 +1,36 @@
-import { useLayoutEffect, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { STAGE_H, STAGE_W } from './layout';
 
-/** Escala el escenario 960x540 para que entre en la ventana manteniendo 16:9. */
+/**
+ * Escala el escenario 960x540 para que entre en el área visible manteniendo 16:9.
+ * Mide el contenedor (100dvh, sin las zonas del notch) en lugar de la ventana, así en
+ * celulares apaisados bajos todas las pantallas se achican proporcionalmente sin desbordar.
+ */
 export function Stage({ children }: { children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
 
   useLayoutEffect(() => {
-    const fit = () => setScale(Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H));
+    const el = root.current;
+    if (!el) return;
+    const fit = () => {
+      const cs = getComputedStyle(el);
+      const w = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const h = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      if (w > 0 && h > 0) setScale(Math.min(w / STAGE_W, h / STAGE_H));
+    };
     fit();
-    window.addEventListener('resize', fit);
-    return () => window.removeEventListener('resize', fit);
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    window.addEventListener('orientationchange', fit);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('orientationchange', fit);
+    };
   }, []);
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center overflow-hidden bg-void">
+    <div ref={root} className="stage-root flex items-center justify-center bg-void">
       <div className="stage-content" style={{ width: STAGE_W * scale, height: STAGE_H * scale }}>
         <div style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${scale})`, transformOrigin: 'top left' }}>{children}</div>
       </div>

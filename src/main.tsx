@@ -7,6 +7,38 @@ import { initInstallPrompt } from './game/install';
 import './index.css';
 
 initInstallPrompt();
+blockZoomGestures();
+lockLandscapeOnFirstTouch();
+
+/** Refuerzo JS del bloqueo de zoom: pellizco (multitouch) y gestos de Safari. */
+function blockZoomGestures() {
+  document.addEventListener(
+    'touchmove',
+    (e) => {
+      if (e.touches.length > 1) e.preventDefault();
+    },
+    { passive: false },
+  );
+  document.addEventListener('gesturestart', (e) => e.preventDefault());
+}
+
+/**
+ * Bloquea la orientación horizontal vía API (sin `orientation` en el manifest, que rompe el WebAPK).
+ * Solo funciona instalada o en pantalla completa y requiere un gesto del usuario: se intenta en el
+ * primer toque y se reintenta en los siguientes hasta que el navegador lo acepte.
+ */
+function lockLandscapeOnFirstTouch() {
+  type LockableOrientation = ScreenOrientation & { lock?: (o: 'landscape') => Promise<void> };
+  const orientation = screen.orientation as LockableOrientation | undefined;
+  if (!orientation?.lock) return;
+  const tryLock = () => {
+    orientation
+      .lock?.('landscape')
+      .then(() => document.removeEventListener('pointerdown', tryLock))
+      .catch(() => {});
+  };
+  document.addEventListener('pointerdown', tryLock);
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
