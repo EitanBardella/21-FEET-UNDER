@@ -14,9 +14,4 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 );
 
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    // BASE_URL = '/21-FEET-UNDER/' en GitHub Pages: el SW controla solo esa subcarpeta.
-    void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL });
-  });
-}
+// El service worker lo registra vite-plugin-pwa (registerSW.js inyectado en index.html).

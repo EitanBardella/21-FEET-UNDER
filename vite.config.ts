@@ -1,35 +1,51 @@
-import { readFileSync, readdirSync } from 'node:fs';
-import { defineConfig, type Plugin } from 'vitest/config';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { VitePWA } from 'vite-plugin-pwa';
 
 /** Subcarpeta de GitHub Pages: https://eitanbardella.github.io/21-FEET-UNDER/ */
 const BASE = '/21-FEET-UNDER/';
 
-/**
- * Emite sw.js con la lista completa de archivos del build para funcionar 100% offline.
- * Las rutas son relativas a la ubicación de sw.js, así funciona bajo cualquier `base`.
- */
-function serviceWorker(): Plugin {
-  return {
-    name: 'feet-under-sw',
-    apply: 'build',
-    generateBundle(_opts, bundle) {
-      const files = Object.keys(bundle).filter((f) => f !== 'index.html');
-      const publicFiles = readdirSync('public');
-      const precache = ['./', 'index.html', ...publicFiles, ...files];
-      const version = Date.now().toString(36);
-      const code = readFileSync('sw-template.js', 'utf-8')
-        .replace('__PRECACHE__', JSON.stringify([...new Set(precache)], null, 2))
-        .replace('__VERSION__', version);
-      this.emitFile({ type: 'asset', fileName: 'sw.js', source: code });
-    },
-  };
-}
-
 export default defineConfig({
   base: BASE,
-  plugins: [react(), tailwindcss(), serviceWorker()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      base: BASE,
+      scope: BASE,
+      registerType: 'autoUpdate',
+      injectRegister: 'auto',
+      includeAssets: ['favicon.png', 'apple-touch-icon.png'],
+      manifest: {
+        id: BASE,
+        name: '21 Feet Under',
+        short_name: '21 Feet Under',
+        lang: 'es',
+        description: 'Roguelike de cartas basado en Blackjack, en pixel art.',
+        start_url: BASE,
+        scope: BASE,
+        display: 'fullscreen',
+        display_override: ['fullscreen', 'standalone'],
+        orientation: 'landscape',
+        background_color: '#121417',
+        theme_color: '#121417',
+        categories: ['games'],
+        icons: [
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,png,svg,ico,woff,woff2,webmanifest}'],
+        navigateFallback: `${BASE}index.html`,
+        cleanupOutdatedCaches: true,
+        clientsClaim: true,
+        skipWaiting: true,
+      },
+    }),
+  ],
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],
