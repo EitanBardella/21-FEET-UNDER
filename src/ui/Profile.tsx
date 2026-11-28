@@ -32,6 +32,7 @@ export function ProfileScreen({ onBack }: { onBack: () => void }) {
     <div className="felt absolute inset-0">
       <SettingsButton floating onClick={() => openSettings(true)} />
       <BackButton label="MENU" onClick={onBack} />
+      <div className="stage-center">
       <span className="font-pixel absolute left-0 right-0 top-[20px] text-center text-[14px] text-gold">PERFIL Y REVERSO</span>
 
       {/* Credencial YOU */}
@@ -70,11 +71,11 @@ export function ProfileScreen({ onBack }: { onBack: () => void }) {
             {LAYERS.map((l) => (
               <div key={l.key} className="flex items-center justify-between gap-[6px]">
                 <span className="font-pixel w-[96px] text-[8px] text-[#5d5850]">{l.label}</span>
-                <button type="button" className="win-btn font-pixel h-[20px] w-[22px] text-[8px]" onClick={() => cycle(l.key, -1)}>
+                <button type="button" className="win-btn touch-target-x font-pixel h-[20px] w-[22px] text-[8px]" onClick={() => cycle(l.key, -1)}>
                   ◀
                 </button>
                 <span className="font-term flex-1 text-center text-[19px] leading-none text-ink">{l.options[profile.portrait[l.key] % l.options.length]}</span>
-                <button type="button" className="win-btn font-pixel h-[20px] w-[22px] text-[8px]" onClick={() => cycle(l.key, 1)}>
+                <button type="button" className="win-btn touch-target-x font-pixel h-[20px] w-[22px] text-[8px]" onClick={() => cycle(l.key, 1)}>
                   ▶
                 </button>
               </div>
@@ -116,6 +117,7 @@ export function ProfileScreen({ onBack }: { onBack: () => void }) {
         <span className="font-term text-[18px] text-paper-shade">
           {backIdx + 1} / {CARD_BACKS.length} · SE USA EN TU MAZO
         </span>
+      </div>
       </div>
     </div>
   );

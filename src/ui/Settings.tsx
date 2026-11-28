@@ -28,7 +28,7 @@ export function TopButton({ children, onClick, className = '', title }: { childr
 
 export function SettingsButton({ onClick, floating }: { onClick: () => void; floating?: boolean }) {
   return (
-    <TopButton onClick={onClick} title="AJUSTES" className={floating ? 'absolute right-[14px] top-[14px] z-30' : ''}>
+    <TopButton onClick={onClick} title="AJUSTES" className={floating ? 'edge-right absolute top-[14px] z-30' : ''}>
       <PixelSprite rows={GEAR} palette={{ '#': COLORS.gold }} pixel={2} />
       AJUSTES
     </TopButton>
@@ -37,7 +37,7 @@ export function SettingsButton({ onClick, floating }: { onClick: () => void; flo
 
 export function BackButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <TopButton onClick={onClick} className="absolute left-[14px] top-[14px] z-30">
+    <TopButton onClick={onClick} className="edge-left absolute top-[14px] z-30">
       ◀ {label}
     </TopButton>
   );

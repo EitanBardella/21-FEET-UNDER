@@ -31,7 +31,7 @@ import { CharacterPanel, type PanelStatus } from './CharacterPanel';
 import { CombatView, dealDelays } from './CombatView';
 import { DeckOverlay, sortCards, type DeckSection, type PickMode } from './DeckOverlay';
 import { InspectProvider, useInspectHandlers, useInspected } from './inspect';
-import { DECK_POS, STAGE_H, STAGE_W } from './layout';
+import { DECK_POS, STAGE_W } from './layout';
 import { EventView, PathView, RewardView, ShopView, TarotView, TavernView, pathSign } from './NodeViews';
 import { DeckPile } from './Piles';
 import { PixelSprite } from './PixelSprite';
@@ -292,7 +292,9 @@ function GameInner({ run, setRun, onNewRun, onMenu }: GameProps) {
   const viewProps = { run, act, openPicker };
 
   return (
-    <motion.div animate={shake} className={`felt felt--floor${run.floor} relative overflow-hidden`} style={{ width: STAGE_W, height: STAGE_H }}>
+    <motion.div animate={shake} className={`felt felt--floor${run.floor} absolute inset-0 overflow-hidden`}>
+      {/* Mesa de 960 centrada; el tapete llega a los bordes y los overlays cubren todo el ancho. */}
+      <div className="stage-center">
       {/* ---------- Cabecera ---------- */}
       <AbilityColumn abilities={run.player.abilities} combat={combat} onUse={onAbility} />
       <CharacterPanel
@@ -396,6 +398,7 @@ function GameInner({ run, setRun, onNewRun, onMenu }: GameProps) {
           </motion.span>
         ))}
       </AnimatePresence>
+      </div>
 
       {/* ---------- Overlays ---------- */}
       <AnimatePresence>

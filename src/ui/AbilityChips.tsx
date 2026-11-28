@@ -95,7 +95,7 @@ export function AbilityColumn({ abilities, combat, onUse }: Props) {
           <motion.button
             key={id}
             type="button"
-            className="relative h-[36px] w-[36px] rounded-full"
+            className="touch-target-x relative h-[36px] w-[36px] rounded-full"
             style={{ cursor: usable ? 'pointer' : 'help', opacity: spent ? 0.45 : 1 }}
             animate={usable ? { y: [0, -2, 0] } : { y: 0 }}
             transition={usable ? { duration: 1.4, repeat: Infinity, ease: 'easeInOut' } : undefined}

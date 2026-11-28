@@ -54,6 +54,7 @@ export function AlbumScreen({ onBack }: { onBack: () => void }) {
       <SettingsButton floating onClick={() => openSettings(true)} />
       <BackButton label="MENU" onClick={onBack} />
 
+      <div className="stage-center">
       <motion.div className="absolute left-[40px] top-[52px] flex h-[470px] w-[880px]" initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
         {/* Página izquierda: estadísticas */}
         <div className="notebook-page notebook-yellow flex w-[330px] flex-col gap-[6px] px-[22px] py-[18px]">
@@ -160,6 +161,7 @@ export function AlbumScreen({ onBack }: { onBack: () => void }) {
           </div>
         </div>
       </motion.div>
+      </div>
     </div>
   );
 }

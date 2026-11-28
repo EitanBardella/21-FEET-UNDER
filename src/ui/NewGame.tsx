@@ -123,6 +123,8 @@ export function NewGame({ onStart, onBack }: Props) {
     <div className="felt absolute inset-0 overflow-hidden">
       <BackButton label="VOLVER" onClick={onBack} />
       <SettingsButton floating onClick={() => openSettings(true)} />
+      {/* Escena de 960 centrada; el tapete y los botones de arriba van de borde a borde. */}
+      <div className="stage-center">
 
       {/* ---------- Monitor CRT (65%) ---------- */}
       <div className="crt-case absolute z-10" style={{ left: MONITOR.x, top: MONITOR.y, width: MONITOR.w, height: MONITOR.h }}>
@@ -242,6 +244,7 @@ export function NewGame({ onStart, onBack }: Props) {
           {stage === 'window' ? 'DISCO INSERTADO' : 'LEYENDO...'}
         </motion.span>
       )}
+      </div>
     </div>
   );
 }
