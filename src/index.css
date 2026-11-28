@@ -1,0 +1,593 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-void: #121417;
+  --color-felt: #21362b;
+  --color-felt-dark: #182920;
+  --color-paper: #e8e0d5;
+  --color-paper-shade: #b8afa2;
+  --color-ink: #1d1c21;
+  --color-blood: #a62c2b;
+  --color-hit: #2d5a5e;
+  --color-stand: #9e2a2b;
+  --color-gold: #c48b3f;
+
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-term: 'VT323', monospace;
+}
+
+@utility font-pixel {
+  font-family: var(--font-pixel);
+  letter-spacing: 0;
+}
+@utility font-term {
+  font-family: var(--font-term);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #121417;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  image-rendering: pixelated;
+}
+
+svg,
+img,
+canvas {
+  image-rendering: pixelated;
+}
+
+/* ---------- Mesa ---------- */
+.felt {
+  background-color: #21362b;
+  /* patrón de rombos pixelados en #182920 */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Crect x='7' y='3' width='2' height='2' fill='%23182920'/%3E%3Crect x='5' y='5' width='2' height='2' fill='%23182920'/%3E%3Crect x='9' y='5' width='2' height='2' fill='%23182920'/%3E%3Crect x='7' y='7' width='2' height='2' fill='%23182920'/%3E%3C/svg%3E");
+  background-size: 32px 32px;
+  box-shadow:
+    inset 0 0 0 8px #182920,
+    inset 0 0 0 10px rgba(196, 139, 63, 0.35),
+    inset 0 0 120px rgba(0, 0, 0, 0.55);
+}
+
+/* Borde pixelado con esquinas recortadas (técnica box-shadow). */
+.pixel-panel {
+  background: #121417;
+  box-shadow:
+    0 -4px 0 0 #2b2e33,
+    0 4px 0 0 #2b2e33,
+    -4px 0 0 0 #2b2e33,
+    4px 0 0 0 #2b2e33,
+    inset 0 4px 0 0 rgba(255, 255, 255, 0.04),
+    6px 10px 0 0 rgba(0, 0, 0, 0.35);
+}
+
+.pixel-inset {
+  box-shadow:
+    inset 2px 2px 0 0 rgba(0, 0, 0, 0.6),
+    0 -2px 0 0 #2b2e33,
+    0 2px 0 0 #2b2e33,
+    -2px 0 0 0 #2b2e33,
+    2px 0 0 0 #2b2e33;
+}
+
+.pixel-badge {
+  background: #182920;
+  box-shadow:
+    0 -2px 0 0 #121417,
+    0 2px 0 0 #121417,
+    -2px 0 0 0 #121417,
+    2px 0 0 0 #121417;
+}
+
+.hand-zone {
+  background: rgba(24, 41, 32, 0.55);
+  outline: 2px dashed rgba(184, 175, 162, 0.12);
+  outline-offset: -6px;
+  transition: outline-color 0.3s;
+}
+.hand-zone--active {
+  outline-color: rgba(196, 139, 63, 0.55);
+}
+
+.pile-slot {
+  outline: 2px dashed rgba(184, 175, 162, 0.18);
+  outline-offset: -2px;
+}
+
+/* ---------- Cartas ---------- */
+.pixel-card {
+  background: #e8e0d5;
+  box-shadow:
+    inset -4px -4px 0 0 #b8afa2,
+    0 -2px 0 0 #1d1c21,
+    0 2px 0 0 #1d1c21,
+    -2px 0 0 0 #1d1c21,
+    2px 0 0 0 #1d1c21,
+    4px 6px 0 0 rgba(0, 0, 0, 0.3);
+}
+.pixel-card--special {
+  box-shadow:
+    inset 0 0 0 2px #c48b3f,
+    inset -4px -4px 0 0 #b8afa2,
+    0 -2px 0 0 #1d1c21,
+    0 2px 0 0 #1d1c21,
+    -2px 0 0 0 #1d1c21,
+    2px 0 0 0 #1d1c21,
+    4px 6px 0 0 rgba(0, 0, 0, 0.3);
+}
+.pixel-card--rare {
+  box-shadow:
+    inset 0 0 0 2px #c48b3f,
+    inset 0 0 0 4px #e8e0d5,
+    inset 0 0 0 5px #c48b3f,
+    inset -6px -6px 0 0 #b8afa2,
+    0 -2px 0 0 #1d1c21,
+    0 2px 0 0 #1d1c21,
+    -2px 0 0 0 #1d1c21,
+    2px 0 0 0 #1d1c21,
+    4px 6px 0 0 rgba(0, 0, 0, 0.3);
+}
+.pixel-card--tarot {
+  background: #d9cdb8;
+  box-shadow:
+    inset 0 0 0 3px #1d1c21,
+    inset 0 0 0 5px #c48b3f,
+    inset -7px -7px 0 0 #b8afa2,
+    0 -2px 0 0 #c48b3f,
+    0 2px 0 0 #c48b3f,
+    -2px 0 0 0 #c48b3f,
+    2px 0 0 0 #c48b3f,
+    4px 6px 0 0 rgba(0, 0, 0, 0.3);
+}
+.select-ring {
+  box-shadow:
+    0 -3px 0 0 #c48b3f,
+    0 3px 0 0 #c48b3f,
+    -3px 0 0 0 #c48b3f,
+    3px 0 0 0 #c48b3f;
+  animation: ring-blink 0.8s steps(2) infinite;
+}
+@keyframes ring-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+.pixel-card-back {
+  box-shadow: 4px 6px 0 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Botones arcade ---------- */
+.arcade-housing {
+  background: #1d1c21;
+  box-shadow:
+    0 -4px 0 0 #121417,
+    0 4px 0 0 #121417,
+    -4px 0 0 0 #121417,
+    4px 0 0 0 #121417,
+    inset 0 -6px 0 0 #0d0e10;
+}
+
+.arcade-btn {
+  background: var(--btn);
+  cursor: pointer;
+  box-shadow:
+    inset 0 4px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 -4px 0 0 rgba(0, 0, 0, 0.25),
+    0 8px 0 0 var(--btn-dark),
+    0 -4px 0 0 #121417,
+    -4px 0 0 0 #121417,
+    4px 0 0 0 #121417,
+    0 12px 0 0 #121417;
+}
+.arcade-btn:active:not(:disabled) {
+  box-shadow:
+    inset 0 4px 0 0 rgba(0, 0, 0, 0.2),
+    0 1px 0 0 var(--btn-dark),
+    0 -4px 0 0 #121417,
+    -4px 0 0 0 #121417,
+    4px 0 0 0 #121417,
+    0 5px 0 0 #121417;
+}
+.arcade-btn:disabled {
+  cursor: not-allowed;
+}
+
+.pixel-btn-small {
+  background: #c48b3f;
+  color: #1d1c21;
+  padding: 8px 14px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 -3px 0 0 #8f6328,
+    0 -2px 0 0 #1d1c21,
+    0 2px 0 0 #1d1c21,
+    -2px 0 0 0 #1d1c21,
+    2px 0 0 0 #1d1c21;
+}
+
+.pixel-btn-small:disabled {
+  cursor: not-allowed;
+}
+.pixel-btn-dark {
+  background: #2b2e33;
+  color: #e8e0d5;
+  box-shadow:
+    inset 0 -3px 0 0 #1d1c21,
+    0 -2px 0 0 #121417,
+    0 2px 0 0 #121417,
+    -2px 0 0 0 #121417,
+    2px 0 0 0 #121417;
+}
+.pixel-btn-red {
+  background: #9e2a2b;
+  color: #e8e0d5;
+  box-shadow:
+    inset 0 -3px 0 0 #5e191a,
+    0 -2px 0 0 #1d1c21,
+    0 2px 0 0 #1d1c21,
+    -2px 0 0 0 #1d1c21,
+    2px 0 0 0 #1d1c21;
+}
+.hud-btn {
+  color: #b8afa2;
+  background: #182920;
+  padding: 4px 8px;
+  cursor: pointer;
+  box-shadow:
+    0 -2px 0 0 #2b2e33,
+    0 2px 0 0 #2b2e33,
+    -2px 0 0 0 #2b2e33,
+    2px 0 0 0 #2b2e33;
+}
+.hud-btn:hover {
+  color: #e8e0d5;
+  background: #21362b;
+}
+
+/* ---------- Carteles ---------- */
+.sign-board {
+  background-color: #5a3d2b;
+  background-image: repeating-linear-gradient(0deg, transparent 0 10px, #3b281d 10px 12px);
+  box-shadow:
+    inset 0 4px 0 0 rgba(255, 255, 255, 0.08),
+    inset 0 -4px 0 0 rgba(0, 0, 0, 0.3),
+    0 -4px 0 0 #1d1c21,
+    0 4px 0 0 #1d1c21,
+    -4px 0 0 0 #1d1c21,
+    4px 0 0 0 #1d1c21,
+    6px 10px 0 0 rgba(0, 0, 0, 0.35);
+  transition: background-color 0.15s;
+}
+button:not(:disabled):hover > .sign-board {
+  background-color: #6b4a34;
+}
+.sign-board--danger {
+  background-color: #5e191a;
+  background-image: repeating-linear-gradient(0deg, transparent 0 10px, #3f1112 10px 12px);
+}
+button:not(:disabled):hover > .sign-board--danger {
+  background-color: #6e2223;
+}
+.sign-post {
+  background: #3b281d;
+  box-shadow:
+    -3px 0 0 0 #1d1c21,
+    3px 0 0 0 #1d1c21,
+    inset -4px 0 0 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Orientación ---------- */
+.rotate-overlay {
+  display: none;
+}
+@media (orientation: portrait) and (max-width: 900px) {
+  .rotate-overlay {
+    display: flex;
+  }
+}
+.rotate-icon {
+  animation: rotate-hint 2s steps(4) infinite;
+}
+@keyframes rotate-hint {
+  0%,
+  40% {
+    transform: rotate(0deg);
+  }
+  60%,
+  100% {
+    transform: rotate(-90deg);
+  }
+}
+
+/* ---------- Ambiente por piso ---------- */
+.felt--floor2 {
+  background-color: #35232a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Crect x='7' y='3' width='2' height='2' fill='%23261820'/%3E%3Crect x='5' y='5' width='2' height='2' fill='%23261820'/%3E%3Crect x='9' y='5' width='2' height='2' fill='%23261820'/%3E%3Crect x='7' y='7' width='2' height='2' fill='%23261820'/%3E%3C/svg%3E");
+  box-shadow:
+    inset 0 0 0 8px #261820,
+    inset 0 0 0 10px rgba(196, 139, 63, 0.45),
+    inset 0 0 120px rgba(0, 0, 0, 0.55);
+}
+.felt--floor3 {
+  background-color: #2e2a20;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Crect x='7' y='3' width='2' height='2' fill='%23211e17'/%3E%3Crect x='5' y='5' width='2' height='2' fill='%23211e17'/%3E%3Crect x='9' y='5' width='2' height='2' fill='%23211e17'/%3E%3Crect x='7' y='7' width='2' height='2' fill='%23211e17'/%3E%3C/svg%3E");
+  box-shadow:
+    inset 0 0 0 8px #211e17,
+    inset 0 0 0 10px rgba(196, 139, 63, 0.6),
+    inset 0 0 120px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Tarot y fichas ---------- */
+.tarot-card {
+  background: #1d1c21;
+  box-shadow:
+    inset 0 0 0 3px #c48b3f,
+    inset 0 0 0 5px #1d1c21,
+    inset 0 0 0 6px #6e5a3a,
+    0 -2px 0 0 #121417,
+    0 2px 0 0 #121417,
+    -2px 0 0 0 #121417,
+    2px 0 0 0 #121417,
+    6px 8px 0 0 rgba(0, 0, 0, 0.4);
+}
+.chip-slot {
+  border-radius: 9999px;
+  outline: 2px dashed rgba(184, 175, 162, 0.2);
+  outline-offset: -2px;
+}
+
+/* ---------- Menú ---------- */
+.menu-btn {
+  background: #121417;
+  color: #e8e0d5;
+  cursor: pointer;
+  box-shadow:
+    0 -3px 0 0 #2b2e33,
+    0 3px 0 0 #2b2e33,
+    -3px 0 0 0 #2b2e33,
+    3px 0 0 0 #2b2e33,
+    5px 7px 0 0 rgba(0, 0, 0, 0.35);
+}
+.menu-btn:hover {
+  background: #1d1c21;
+  color: #c48b3f;
+}
+.menu-btn--primary {
+  background: #c48b3f;
+  color: #1d1c21;
+  box-shadow:
+    inset 0 -4px 0 0 #8f6328,
+    0 -3px 0 0 #1d1c21,
+    0 3px 0 0 #1d1c21,
+    -3px 0 0 0 #1d1c21,
+    3px 0 0 0 #1d1c21,
+    5px 7px 0 0 rgba(0, 0, 0, 0.35);
+}
+.menu-btn--primary:hover {
+  background: #d39a4c;
+  color: #1d1c21;
+}
+
+/* ---------- PC de tubo ---------- */
+.crt-case {
+  background: #c9c0ad;
+  box-shadow:
+    inset 0 4px 0 0 #ddd5c4,
+    inset 0 -6px 0 0 #9d9483,
+    inset 4px 0 0 0 #d6cebd,
+    inset -4px 0 0 0 #a79e8c,
+    0 -4px 0 0 #1d1c21,
+    0 4px 0 0 #1d1c21,
+    -4px 0 0 0 #1d1c21,
+    4px 0 0 0 #1d1c21,
+    8px 10px 0 0 rgba(0, 0, 0, 0.35);
+}
+.crt-stand {
+  background: #9d9483;
+  box-shadow:
+    -4px 0 0 0 #1d1c21,
+    4px 0 0 0 #1d1c21;
+}
+.crt-screen {
+  background: #16201f;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 6px #1d1c21,
+    0 0 0 10px #8f877a,
+    inset 0 0 40px rgba(0, 0, 0, 0.7);
+}
+.crt-scanlines {
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 2px, transparent 2px 4px);
+  box-shadow: inset 0 0 60px rgba(127, 168, 168, 0.12);
+}
+
+/* ---------- Ventana estilo 95 ---------- */
+.win-window {
+  background: #b8afa2;
+  box-shadow:
+    inset 2px 2px 0 0 #e8e0d5,
+    inset -2px -2px 0 0 #5d5850,
+    0 0 0 2px #1d1c21;
+}
+.win-title {
+  background: linear-gradient(90deg, #1a3639, #2d5a5e);
+  margin: 3px 3px 0;
+}
+.win-btn {
+  background: #b8afa2;
+  color: #1d1c21;
+  cursor: pointer;
+  box-shadow:
+    inset 2px 2px 0 0 #e8e0d5,
+    inset -2px -2px 0 0 #5d5850,
+    0 0 0 1px #1d1c21;
+}
+.win-btn:active {
+  box-shadow:
+    inset 2px 2px 0 0 #5d5850,
+    inset -2px -2px 0 0 #e8e0d5,
+    0 0 0 1px #1d1c21;
+}
+.win-inset {
+  box-shadow:
+    inset 2px 2px 0 0 #5d5850,
+    inset -2px -2px 0 0 #e8e0d5;
+}
+.win-groupbox {
+  box-shadow:
+    inset 1px 1px 0 0 #5d5850,
+    inset -1px -1px 0 0 #e8e0d5,
+    inset 2px 2px 0 0 #e8e0d5,
+    inset -2px -2px 0 0 #5d5850;
+}
+.win-radio {
+  background: #e8e0d5;
+  border-radius: 9999px;
+  box-shadow:
+    inset 1px 1px 0 0 #5d5850,
+    0 0 0 1px #1d1c21;
+}
+
+/* ---------- Credencial y álbum ---------- */
+.id-card {
+  background: #e8e0d5;
+  box-shadow:
+    inset 0 -6px 0 0 #b8afa2,
+    0 -4px 0 0 #1d1c21,
+    0 4px 0 0 #1d1c21,
+    -4px 0 0 0 #1d1c21,
+    4px 0 0 0 #1d1c21,
+    8px 10px 0 0 rgba(0, 0, 0, 0.35);
+}
+.notebook-page {
+  box-shadow:
+    0 -3px 0 0 #1d1c21,
+    0 3px 0 0 #1d1c21,
+    -3px 0 0 0 #1d1c21,
+    3px 0 0 0 #1d1c21,
+    6px 8px 0 0 rgba(0, 0, 0, 0.35);
+}
+.notebook-yellow {
+  background-color: #e6d49a;
+  background-image: repeating-linear-gradient(0deg, transparent 0 21px, rgba(166, 44, 43, 0.25) 21px 22px);
+}
+.notebook-white {
+  background-color: #e8e0d5;
+  background-image: repeating-linear-gradient(0deg, transparent 0 21px, rgba(45, 90, 94, 0.18) 21px 22px);
+}
+.ring {
+  background: #8a9399;
+  border-radius: 9999px;
+  box-shadow:
+    0 0 0 2px #1d1c21,
+    inset -2px -2px 0 0 #5d5850;
+}
+.album-silhouette {
+  background: repeating-linear-gradient(45deg, #d9cdb8 0 4px, #cfc3ad 4px 8px);
+  box-shadow:
+    0 -2px 0 0 #b8afa2,
+    0 2px 0 0 #b8afa2,
+    -2px 0 0 0 #b8afa2,
+    2px 0 0 0 #b8afa2;
+}
+
+/* ---------- Botones superiores grandes ---------- */
+.top-btn {
+  background: #182920;
+  color: #e8e0d5;
+  font-size: 10px;
+  line-height: 1;
+  padding: 9px 14px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 -4px 0 0 #121417,
+    inset 0 3px 0 0 rgba(255, 255, 255, 0.06),
+    0 -4px 0 0 #2b2e33,
+    0 4px 0 0 #2b2e33,
+    -4px 0 0 0 #2b2e33,
+    4px 0 0 0 #2b2e33,
+    4px 6px 0 0 rgba(0, 0, 0, 0.4);
+  transition: transform 0.08s;
+}
+.top-btn:hover {
+  background: #21362b;
+  color: #c48b3f;
+}
+.top-btn:active {
+  transform: translateY(2px);
+}
+.drive-bay {
+  background: #bdb4a1;
+  box-shadow:
+    inset 0 3px 0 0 #9d9483,
+    inset 0 -3px 0 0 #d6cebd,
+    0 0 0 2px #8f877a;
+}
+.crt-power {
+  background: #b5ac9a;
+  box-shadow:
+    inset -3px -3px 0 0 #8f877a,
+    inset 3px 3px 0 0 #ddd5c4,
+    0 0 0 2px #6b6458;
+}
+
+/* ---------- Carpeta coleccionista (folios TCG) ---------- */
+.binder-page {
+  background: #1d1c21;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 6px);
+  box-shadow:
+    0 -3px 0 0 #121417,
+    0 3px 0 0 #121417,
+    -3px 0 0 0 #121417,
+    3px 0 0 0 #121417,
+    inset 0 0 0 3px #2b2e33,
+    6px 8px 0 0 rgba(0, 0, 0, 0.35);
+}
+/* La hoja plástica: las costuras soldadas son el espacio entre bolsillos */
+.sleeve-sheet {
+  gap: 6px;
+  padding: 6px;
+  background: rgba(184, 175, 162, 0.16);
+  box-shadow:
+    inset 0 0 0 2px rgba(232, 224, 213, 0.18),
+    inset 0 0 18px rgba(0, 0, 0, 0.4);
+}
+.sleeve-pocket {
+  background: rgba(18, 20, 23, 0.55);
+  box-shadow:
+    inset 0 0 0 1px rgba(232, 224, 213, 0.28),
+    inset 2px 2px 0 0 rgba(232, 224, 213, 0.1),
+    inset -2px -2px 0 0 rgba(0, 0, 0, 0.35);
+}
+/* Brillo del plástico: reflejo diagonal sutil y borde más claro */
+.sleeve-gloss {
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 28%, transparent 45%, transparent 70%, rgba(255, 255, 255, 0.06) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+/* Ranura superior por donde entra la carta */
+.sleeve-slot {
+  height: 3px;
+  background: rgba(18, 20, 23, 0.7);
+  box-shadow: 0 1px 0 0 rgba(232, 224, 213, 0.25);
+}
+.sleeve-card {
+  filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.45));
+}
+.sleeve-ghost {
+  outline: 1px dashed rgba(232, 224, 213, 0.12);
+  outline-offset: -3px;
+}
