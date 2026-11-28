@@ -25,9 +25,9 @@ export default defineConfig({
         description: 'Roguelike de cartas basado en Blackjack, en pixel art.',
         start_url: BASE,
         scope: BASE,
-        display: 'fullscreen',
-        display_override: ['fullscreen', 'standalone'],
-        orientation: 'landscape',
+        // Sin `orientation`: forzar landscape impide abrir el WebAPK en algunos launchers de Android.
+        // El aviso de girar el teléfono queda solo en CSS (@media (orientation: portrait)).
+        display: 'standalone',
         background_color: '#121417',
         theme_color: '#121417',
         categories: ['games'],

@@ -219,19 +219,29 @@ export function NewGame({ onStart, onBack }: Props) {
           </motion.div>
         </motion.button>
       </div>
-      <AnimatePresence>
-        {stage === 'disk' && (
-          <motion.span
-            className="font-pixel absolute z-30 text-center text-[10px] leading-relaxed text-stand"
-            style={{ left: TOWER.x, top: SLOT.y - 56, width: TOWER.w }}
-            exit={{ opacity: 0 }}
-            animate={{ opacity: [1, 0.35, 1] }}
-            transition={{ duration: 1.4, repeat: Infinity }}
-          >
-            ▲ TOCA EL DISQUETE ▲
-          </motion.span>
-        )}
-      </AnimatePresence>
+      {/* Sin AnimatePresence: un exit heredaría el repeat infinito y el aviso nunca se desmontaría. */}
+      {stage === 'disk' ? (
+        <motion.span
+          key="hint"
+          className="font-pixel absolute z-30 text-center text-[10px] leading-relaxed text-stand"
+          style={{ left: TOWER.x, top: SLOT.y - 56, width: TOWER.w }}
+          animate={{ opacity: [1, 0.35, 1] }}
+          transition={{ duration: 1.4, repeat: Infinity }}
+        >
+          ▲ TOCA EL DISQUETE ▲
+        </motion.span>
+      ) : (
+        <motion.span
+          key="status"
+          className="font-pixel absolute z-30 text-center text-[7px] text-[#8f877a]"
+          style={{ left: TOWER.x, top: SLOT.y - 40, width: TOWER.w }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3 }}
+        >
+          {stage === 'window' ? 'DISCO INSERTADO' : 'LEYENDO...'}
+        </motion.span>
+      )}
     </div>
   );
 }
